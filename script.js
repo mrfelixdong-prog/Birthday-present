@@ -9,7 +9,13 @@ const resultTitle = document.getElementById("resultTitle");
 const resultDescription = document.getElementById("resultDescription");
 const grandReveal = document.getElementById("grandReveal");
 const grandNumber = document.getElementById("grandNumber");
+const grandUnit = document.getElementById("grandUnit");
 const grandCaption = document.getElementById("grandCaption");
+const redEnvelopeReveal = document.getElementById("redEnvelopeReveal");
+const envelope = document.getElementById("envelope");
+const redEnvelopeAmount = document.getElementById("redEnvelopeAmount");
+const redEnvelopeCaption = document.getElementById("redEnvelopeCaption");
+const closingWish = document.getElementById("closingWish");
 const againBtn = document.getElementById("againBtn");
 
 const prizes = [
@@ -35,25 +41,49 @@ let spinning = false;
 let rotation = 0;
 let animationFrameId = null;
 let previousFrameTime = 0;
-let revealTimer = null;
+let redRevealTimer = null;
+let grandRevealTimer = null;
+let finishWishTimer = null;
 const spinSpeed = 720; // degrees per second
 
-// 保留生日蛋糕；点击后滚动到转盘，而不是隐藏生日开场。
+// 展开转盘但不隐藏生日蛋糕；转盘页内也有一份生日蛋糕横幅。
 enterBtn.addEventListener("click", () => {
   game.classList.remove("hidden");
   game.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
+function clearResultTimers() {
+  if (redRevealTimer) clearTimeout(redRevealTimer);
+  if (grandRevealTimer) clearTimeout(grandRevealTimer);
+  if (finishWishTimer) clearTimeout(finishWishTimer);
+  redRevealTimer = null;
+  grandRevealTimer = null;
+  finishWishTimer = null;
+}
+
 function resetResult() {
+  clearResultTimers();
   result.classList.add("hidden");
   grandReveal.classList.add("hidden");
-  grandNumber.classList.remove("revealed");
   grandNumber.textContent = "100";
-  grandCaption.textContent = "3 秒后揭晓";
-  if (revealTimer) {
-    clearTimeout(revealTimer);
-    revealTimer = null;
-  }
+  grandNumber.classList.remove("revealed");
+  grandUnit.classList.add("hidden");
+  grandUnit.classList.remove("animate");
+
+  redEnvelopeReveal.classList.add("hidden");
+  redEnvelopeReveal.classList.remove("show", "open");
+  redEnvelopeAmount.classList.add("hidden");
+  redEnvelopeAmount.classList.remove("reveal");
+  redEnvelopeAmount.textContent = "¥0";
+  redEnvelopeCaption.textContent = "神秘红包正在开启……";
+
+  closingWish.classList.add("hidden");
+  closingWish.classList.remove("show");
+}
+
+function showClosingWish() {
+  closingWish.classList.remove("hidden");
+  requestAnimationFrame(() => closingWish.classList.add("show"));
 }
 
 function animateWheel(timestamp) {
@@ -65,7 +95,6 @@ function animateWheel(timestamp) {
 
   rotation += spinSpeed * deltaSeconds;
   wheel.style.transform = `rotate(${rotation}deg)`;
-
   animationFrameId = requestAnimationFrame(animateWheel);
 }
 
@@ -95,7 +124,7 @@ function stopSpin() {
     animationFrameId = null;
   }
 
-  // 四个扇区从顶部起顺时针依次为：一等奖、二等奖、三等奖、终极大奖。
+  // 随机选择一个奖项，并让对应扇区最终停在顶部指针下。
   const winnerIndex = Math.floor(Math.random() * prizes.length);
   const normalizedAngle = ((rotation % 360) + 360) % 360;
   const targetAngle = (360 - winnerIndex * 90) % 360;
@@ -110,7 +139,6 @@ function stopSpin() {
   wheel.style.transition = "none";
   wheel.style.transform = `rotate(${rotation}deg)`;
   void wheel.offsetWidth;
-
   wheel.style.transition = "transform 4s cubic-bezier(.12,.72,.12,1)";
   wheel.style.transform = `rotate(${finalRotation}deg)`;
 
@@ -129,25 +157,47 @@ function showResult(index) {
   resultTitle.textContent = prize.title;
   resultDescription.textContent = prize.description;
 
-  if (index === 2) {
-    const amount = Math.floor(Math.random() * 25) + 1;
-    resultDescription.textContent = `恭喜获得人民币 ${amount} 元！`;
+  if (index === 0 || index === 1) {
+    showClosingWish();
   }
 
+  // 三等奖：红包先弹出并打开，再揭晓随机金额。
+  if (index === 2) {
+    const amount = Math.floor(Math.random() * 25) + 1;
+    resultDescription.textContent = "神秘红包正在拆封……";
+    redEnvelopeReveal.classList.remove("hidden");
+    requestAnimationFrame(() => redEnvelopeReveal.classList.add("show"));
+
+    redRevealTimer = setTimeout(() => {
+      envelope.classList.add("open");
+      redEnvelopeAmount.textContent = `¥${amount}`;
+      redEnvelopeAmount.classList.remove("hidden");
+      requestAnimationFrame(() => redEnvelopeAmount.classList.add("reveal"));
+      redEnvelopeCaption.textContent = `恭喜获得人民币 ${amount} 元！`;
+      resultDescription.textContent = "";
+      showClosingWish();
+      redRevealTimer = null;
+    }, 1450);
+  }
+
+  // 终极大奖：先单独显示100，2秒后用动画揭晓“日元”两个大字。
   if (index === 3) {
     resultDescription.textContent = "终极大奖揭晓中……";
     grandReveal.classList.remove("hidden");
     grandNumber.textContent = "100";
     grandNumber.classList.remove("revealed");
-    grandCaption.textContent = "等待 3 秒揭晓";
+    grandUnit.classList.add("hidden");
+    grandUnit.classList.remove("animate");
+    grandCaption.textContent = "等待 2 秒揭晓";
 
-    revealTimer = setTimeout(() => {
-      grandNumber.textContent = "100日元";
-      grandNumber.classList.add("revealed");
-      grandCaption.textContent = "恭喜获得终极大奖！";
+    grandRevealTimer = setTimeout(() => {
+      grandUnit.classList.remove("hidden");
+      requestAnimationFrame(() => grandUnit.classList.add("animate"));
+      grandCaption.textContent = "恭喜获得 100 日元！";
       resultDescription.textContent = "";
-      revealTimer = null;
-    }, 3000);
+      grandRevealTimer = null;
+      finishWishTimer = setTimeout(showClosingWish, 700);
+    }, 2000);
   }
 
   spinBtn.disabled = false;
