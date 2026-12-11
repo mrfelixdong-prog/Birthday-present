@@ -3,111 +3,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f7fa">
-  <meta name="description" content="生日蛋糕与四奖项幸运转盘。">
-  <title>生日快乐 · 幸运转盘</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <meta name="theme-color" content="#080d0b">
+  <meta name="description" content="C++ WebAssembly birthday cake and four-prize lucky wheel.">
+  <title>Birthday and Lucky Wheel · C++</title>
+  <link rel="stylesheet" href="style.css?v=wasm1">
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="生日幸运转盘首页"><span class="brand-mark">✦</span><span>生日快乐</span></a>
-      <span class="top-note">A LITTLE BIRTHDAY SURPRISE</span>
-    </header>
+  <main class="console-shell">
+    <div class="window-bar">
+      <span class="window-icon">C:\_</span>
+      <span class="window-title">Birthday and Lucky Wheel.exe</span>
+      <span class="window-controls">—　□　×</span>
+    </div>
 
-    <section class="birthday-card" id="birthday">
-      <div class="eyebrow">HAPPY BIRTHDAY</div>
-      <div class="cake" aria-label="生日蛋糕">
-        <div class="candles"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="flames"><b></b><b></b><b></b><b></b><b></b></div>
-        <div class="cake-top"></div>
-        <div class="cake-body"><span>HAPPY<br>BIRTHDAY</span></div>
-        <div class="cake-plate"></div>
-      </div>
-      <h1>祝DDP生日快乐！</h1>
-      <p>愿你每天开心、健康顺利。新的一岁心想事成，所有愿望都能实现！</p>
-      <button class="primary-btn" id="enterBtn" type="button">展开幸运转盘 <span>↓</span></button>
-    </section>
-
-    <section class="wheel-section hidden" id="game">
-      <div class="wheel-birthday">
-        <div class="mini-cake-wrap">
-          <div class="cake mini-cake" aria-label="生日蛋糕">
-            <div class="candles"><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="flames"><b></b><b></b><b></b><b></b><b></b></div>
-            <div class="cake-top"></div>
-            <div class="cake-body"><span>HAPPY<br>BIRTHDAY</span></div>
-            <div class="cake-plate"></div>
-          </div>
-        </div>
-        <div class="wheel-birthday-copy">
-          <div class="eyebrow">BIRTHDAY SURPRISE</div>
-          <h2>生日快乐！</h2>
-          <p>愿你今天充满惊喜和好运。</p>
-        </div>
-      </div>
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">YOUR BIRTHDAY DRAW</div>
-          <h1>幸运大转盘</h1>
-          <p>点击开始转动，再次点击停止，揭晓你的幸运奖项。</p>
-        </div>
-        <span class="round-tag">4 个奖项</span>
+    <section class="terminal">
+      <div class="terminal-meta">
+        <span><i class="status-dot"></i> C++ / WebAssembly Runtime</span>
+        <span id="runtimeStatus">正在加载 C++ 模块…</span>
       </div>
 
-      <div class="wheel-panel">
-        <div class="pointer" aria-hidden="true"></div>
-        <div class="wheel-wrap">
-          <div class="wheel" id="wheel" role="img" aria-label="四格幸运转盘">
-            <div class="wheel-label label-one">一等奖</div>
-            <div class="wheel-label label-two">二等奖</div>
-            <div class="wheel-label label-three">三等奖</div>
-            <div class="wheel-label label-four">终极大奖</div>
-            <div class="wheel-center">LUCKY</div>
-          </div>
-        </div>
-        <div class="controls">
-          <button class="primary-btn spin-btn" id="spinBtn" type="button">开始抽奖</button>
-          <p class="hint" id="hint">点击开始转动，再次点击停止。</p>
-        </div>
-      </div>
-
-      <section class="result hidden" id="result" aria-live="polite">
-        <div class="result-kicker">THE RESULT</div>
-        <h2 id="resultTitle">恭喜你！</h2>
-        <p id="resultDescription"></p>
-        <div class="grand-reveal hidden" id="grandReveal">
-          <div class="grand-caption grand-intro">终极大奖揭晓</div>
-          <div class="grand-display">
-            <span class="grand-number" id="grandNumber">100</span>
-            <span class="grand-unit hidden" id="grandUnit">日元</span>
-          </div>
-          <div class="grand-caption" id="grandCaption">等待 2 秒揭晓</div>
-        </div>
-        <div class="red-envelope-reveal hidden" id="redEnvelopeReveal">
-          <div class="envelope-scene">
-            <div class="envelope-glow"></div>
-            <div class="envelope" id="envelope">
-              <div class="envelope-back"></div>
-              <div class="envelope-pocket"></div>
-              <div class="envelope-flap"></div>
-              <div class="envelope-seal">福</div>
-            </div>
-          </div>
-          <div class="red-envelope-amount hidden" id="redEnvelopeAmount">¥0</div>
-          <p class="red-envelope-caption" id="redEnvelopeCaption">神秘红包正在开启……</p>
-        </div>
-        <p class="closing-wish hidden" id="closingWish">感谢参与本次抽奖！愿你新的一岁好运常伴、天天开心，所有愿望都能实现！</p>
-        <button class="secondary-btn" id="againBtn" type="button">再抽一次</button>
+      <section class="birthday-block" aria-label="生日蛋糕">
+        <div class="terminal-heading">HAPPY BIRTHDAY</div>
+        <pre class="cake-art"><span class="candle">            i   i   i   i   i   i</span>
+<span class="white">            |---|---|---|---|---|</span>
+<span class="gold">       |----|-------------------|---|</span>
+<span class="candle">       |^^^^^^^^^^^^^^^^^^^^^^^^^^^^|</span>
+<span class="gold">       |        HAPPY BIRTHDAY      |</span>
+<span class="white">       |----------------------------|</span></pre>
+        <p class="birthday-wish">祝DDP生日快乐！愿你每天开心、健康顺利，<br>新的一岁心想事成，所有愿望都能实现！</p>
+        <div class="separator">==============================================================</div>
       </section>
 
-      <footer class="game-footer">
+      <section class="game-block" aria-label="幸运转盘">
+        <div class="game-title">★ LUCKY DRAW SYSTEM ★</div>
+        <p class="game-subtitle">C++ 幸运抽奖程序 · 四个奖项 · 公平随机抽取</p>
+
+        <div class="wheel-stage">
+          <div class="pointer">▼</div>
+          <div class="wheel" id="wheel" aria-label="幸运转盘">
+            <div class="wheel-segment segment-one"><span>[01]</span></div>
+            <div class="wheel-segment segment-two"><span>[02]</span></div>
+            <div class="wheel-segment segment-three"><span>[03]</span></div>
+            <div class="wheel-segment segment-four"><span>[04]</span></div>
+            <div class="wheel-hub">C++<small>LUCKY</small></div>
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="spinButton" class="console-button" type="button" disabled>加载 C++ 中…</button>
+        </div>
+        <p class="control-hint" id="controlHint">等待 WebAssembly 初始化。</p>
+      </section>
+
+      <section class="result-block hidden" id="resultBlock" aria-live="polite">
+        <div class="separator">==============================================================</div>
+        <div class="congrats">★★★★★ CONGRATULATIONS ★★★★★</div>
+        <h2 id="prizeTitle"></h2>
+        <p id="prizeDescription"></p>
+
+        <div class="red-envelope hidden" id="redEnvelope">
+          <div class="envelope" id="envelope">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-seal">福</div>
+          </div>
+          <div class="red-amount hidden" id="redAmount">¥0</div>
+          <p id="redCaption">正在打开神秘红包…</p>
+        </div>
+
+        <div class="grand-prize hidden" id="grandPrize">
+          <div class="grand-number" id="grandNumber">100</div>
+          <div class="grand-yen hidden" id="grandYen">日元</div>
+          <p id="grandCaption">2 秒后揭晓单位…</p>
+        </div>
+
+        <div class="closing-wish hidden" id="closingWish">
+          感谢参与本次抽奖！<br>
+          愿你新的一岁好运常伴、天天开心，所有愿望都能实现！
+        </div>
+        <button id="againButton" class="console-button secondary hidden" type="button">再抽一次</button>
+      </section>
+
+      <footer class="terminal-footer">
         <span>GOOD LUCK &amp; ENJOY YOUR DAY</span>
         <span>签署人：DMT</span>
       </footer>
     </section>
-    <footer class="site-footer">Made with birthday wishes · DMT</footer>
+    <div class="site-footnote">Powered by C++ → WebAssembly · GitHub Pages</div>
   </main>
-  <script src="script.js?v=3"></script>
+
+  <script src="birthday-core.js"></script>
+  <script src="script.js?v=wasm1"></script>
 </body>
 </html>
