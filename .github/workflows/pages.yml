@@ -40,7 +40,7 @@ jobs:
             -s WASM=1 \
             -s MODULARIZE=1 \
             -s EXPORT_NAME=createBirthdayWasm \
-            -s NO_ENTRY=1 \
+            --no-entry \
             -s EXPORTED_FUNCTIONS='["_lottery_initialize","_lottery_start","_lottery_stop","_lottery_red_packet","_lottery_prize_title","_lottery_prize_description"]' \
             -s EXPORTED_RUNTIME_METHODS='["cwrap"]' \
             -s ALLOW_MEMORY_GROWTH=1 \
