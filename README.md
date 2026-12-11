@@ -1,5 +1,13 @@
 # 生日礼物 · Birthday Lucky Wheel
 
+## 🌐 在线体验
+
+**[点击打开生日幸运转盘网页](https://mrfelixdong-prog.github.io/Birthday-present/)**
+
+网站由 GitHub Pages 发布。
+
+---
+
 这是原 C++ 生日蛋糕与四奖项幸运转盘的网页版本，可通过 GitHub Pages 发布。
 
 ## 页面功能
