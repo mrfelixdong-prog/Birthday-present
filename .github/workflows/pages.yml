@@ -1,4 +1,4 @@
-name: Deploy birthday wheel to GitHub Pages
+name: Build C++ WebAssembly and deploy GitHub Pages
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,16 +24,33 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Emscripten
+        uses: emscripten-core/setup-emsdk@v15
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
+      - name: Build C++ WebAssembly
+        run: |
+          mkdir -p dist
+          cp index.html style.css script.js dist/
+          em++ birthday_web.cpp -O2 -std=c++17 \
+            -s WASM=1 \
+            -s MODULARIZE=1 \
+            -s EXPORT_NAME=createBirthdayWasm \
+            -s NO_ENTRY=1 \
+            -s EXPORTED_FUNCTIONS='["_lottery_initialize","_lottery_start","_lottery_stop","_lottery_red_packet","_lottery_prize_title","_lottery_prize_description"]' \
+            -s EXPORTED_RUNTIME_METHODS='["cwrap"]' \
+            -s ALLOW_MEMORY_GROWTH=1 \
+            -o dist/birthday-core.js
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .
+          path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment
