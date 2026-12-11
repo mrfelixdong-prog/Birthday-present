@@ -32,23 +32,17 @@ const prizes = [
 ];
 
 let spinning = false;
+let rotation = 0;
+let animationFrameId = null;
+let previousFrameTime = 0;
 let revealTimer = null;
-let spinStartAngle = 0;
-let spinStartedAt = 0;
-const spinDegreesPerSecond = 480;
+const spinSpeed = 720; // degrees per second
 
+// 保留生日蛋糕；点击后滚动到转盘，而不是隐藏生日开场。
 enterBtn.addEventListener("click", () => {
-  birthday.classList.add("hidden");
   game.classList.remove("hidden");
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  game.scrollIntoView({ behavior: "smooth", block: "start" });
 });
-
-function readAngle() {
-  const transform = getComputedStyle(wheel).transform;
-  if (!transform || transform === "none") return 0;
-  const matrix = new DOMMatrixReadOnly(transform);
-  return (Math.atan2(matrix.b, matrix.a) * 180 / Math.PI + 360) % 360;
-}
 
 function resetResult() {
   result.classList.add("hidden");
@@ -62,51 +56,68 @@ function resetResult() {
   }
 }
 
+function animateWheel(timestamp) {
+  if (!spinning) return;
+
+  if (!previousFrameTime) previousFrameTime = timestamp;
+  const deltaSeconds = Math.min((timestamp - previousFrameTime) / 1000, 0.05);
+  previousFrameTime = timestamp;
+
+  rotation += spinSpeed * deltaSeconds;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+
+  animationFrameId = requestAnimationFrame(animateWheel);
+}
+
 function startSpin() {
   resetResult();
   spinning = true;
   spinBtn.textContent = "停止抽奖";
   spinBtn.classList.add("stop");
-  hint.textContent = "转盘正在旋转，再次点击停止。";
+  hint.textContent = "转盘正在持续旋转，再次点击停止。";
 
-  spinStartAngle = readAngle();
-  spinStartedAt = performance.now();
   wheel.style.transition = "none";
-  wheel.style.animation = "none";
-  wheel.style.transform = `rotate(${spinStartAngle}deg)`;
-  void wheel.offsetWidth;
-  wheel.style.transition = "none";
-  wheel.style.transform = `rotate(${spinStartAngle + 360}deg)`;
-  wheel.style.transition = `transform ${360 / spinDegreesPerSecond}s linear`;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+  previousFrameTime = 0;
+
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+  }
+  animationFrameId = requestAnimationFrame(animateWheel);
 }
 
 function stopSpin() {
   if (!spinning) return;
+
   spinning = false;
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
 
-  const elapsedSeconds = (performance.now() - spinStartedAt) / 1000;
-  const progressedAngle = spinStartAngle + elapsedSeconds * spinDegreesPerSecond;
-  wheel.style.transition = "none";
-  wheel.style.transform = `rotate(${progressedAngle}deg)`;
-  void wheel.offsetWidth;
-
-  // 每个奖项对应 90 度；最终停点由实际指针位置决定。
-  const normalized = ((progressedAngle % 360) + 360) % 360;
-  const winnerIndex = Math.floor((((360 - normalized + 45) % 360) / 90)) % 4;
-  const stopAngle = (360 - winnerIndex * 90) % 360;
-  const extra = (stopAngle - normalized + 360) % 360;
-  const finalAngle = progressedAngle + extra + 4 * 360;
+  // 四个扇区从顶部起顺时针依次为：一等奖、二等奖、三等奖、终极大奖。
+  const winnerIndex = Math.floor(Math.random() * prizes.length);
+  const normalizedAngle = ((rotation % 360) + 360) % 360;
+  const targetAngle = (360 - winnerIndex * 90) % 360;
+  const extraAngle = (targetAngle - normalizedAngle + 360) % 360;
+  const finalRotation = rotation + extraAngle + 5 * 360;
 
   spinBtn.disabled = true;
   spinBtn.textContent = "停止中…";
   spinBtn.classList.remove("stop");
   hint.textContent = "转盘正在减速停止……";
-  wheel.style.transition = "transform 3.8s cubic-bezier(.12,.72,.12,1)";
-  wheel.style.transform = `rotate(${finalAngle}deg)`;
+
+  wheel.style.transition = "none";
+  wheel.style.transform = `rotate(${rotation}deg)`;
+  void wheel.offsetWidth;
+
+  wheel.style.transition = "transform 4s cubic-bezier(.12,.72,.12,1)";
+  wheel.style.transform = `rotate(${finalRotation}deg)`;
 
   const onEnd = (event) => {
     if (event.propertyName !== "transform") return;
     wheel.removeEventListener("transitionend", onEnd);
+    rotation = finalRotation;
     showResult(winnerIndex);
   };
   wheel.addEventListener("transitionend", onEnd);
@@ -129,6 +140,7 @@ function showResult(index) {
     grandNumber.textContent = "100";
     grandNumber.classList.remove("revealed");
     grandCaption.textContent = "等待 3 秒揭晓";
+
     revealTimer = setTimeout(() => {
       grandNumber.textContent = "100日元";
       grandNumber.classList.add("revealed");
