@@ -25,11 +25,6 @@
 
 ## GitHub Pages
 
-仓库 Settings → Pages → Build and deployment：
-- Source: Deploy from a branch
-- Branch: main
-- Folder: / (root)
-
-保存后等待 GitHub Pages 发布。
+本仓库已配置 GitHub Actions 自动部署。每次向 `main` 分支提交网页文件，都会触发 Pages 更新。
 
 原始 C++ 文件 `Birthday gift.cpp` 保留在仓库中；此网页版本使用 HTML、CSS 和 JavaScript 实现，便于浏览器运行。
