@@ -36,11 +36,11 @@ button{font:inherit;cursor:pointer}
 .wheel-wrap{width:min(390px,76vw);aspect-ratio:1;margin:0 auto;padding:12px;border-radius:50%;background:#fff;box-shadow:0 8px 30px rgba(37,49,75,.12)}
 .wheel{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;border:7px solid #fff;background:conic-gradient(from -45deg,#e8ecff 0deg 90deg,#f8e9d7 90deg 180deg,#e3f1ed 180deg 270deg,#f5e5ea 270deg 360deg);transform:rotate(0deg)}
 .wheel:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -45deg,transparent 0deg 89.5deg,rgba(255,255,255,.9) 89.5deg 90.5deg,transparent 90.5deg 179.5deg,rgba(255,255,255,.9) 179.5deg 180.5deg,transparent 180.5deg 269.5deg,rgba(255,255,255,.9) 269.5deg 270.5deg,transparent 270.5deg 359.5deg,rgba(255,255,255,.9) 359.5deg);pointer-events:none}
-.wheel-label{position:absolute;width:50%;height:50%;display:flex;align-items:flex-start;justify-content:center;padding-top:18%;font-weight:800;color:#34405b;font-size:clamp(15px,2.6vw,20px);z-index:1}
-.label-one{top:0;left:0;transform:rotate(-45deg)}
-.label-two{top:0;right:0;transform:rotate(45deg)}
-.label-three{bottom:0;right:0;transform:rotate(135deg)}
-.label-four{bottom:0;left:0;transform:rotate(-135deg)}
+.wheel-label{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:800;color:#34405b;font-size:clamp(15px,2.6vw,20px);z-index:2;white-space:nowrap}
+.label-one{top:11%;left:31%;width:38%;height:18%}
+.label-two{top:41%;right:5%;width:30%;height:18%}
+.label-three{bottom:11%;left:31%;width:38%;height:18%}
+.label-four{top:41%;left:5%;width:30%;height:18%}
 .wheel-center{position:absolute;z-index:3;width:24%;height:24%;top:38%;left:38%;display:grid;place-items:center;border-radius:50%;background:#fff;border:6px solid #f0f2f8;color:var(--accent);font-size:clamp(10px,2vw,14px);font-weight:800;letter-spacing:.08em;box-shadow:0 3px 12px rgba(30,40,70,.12)}
 .pointer{position:absolute;z-index:5;top:23px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:29px solid #5367d9;filter:drop-shadow(0 3px 2px rgba(40,50,90,.2))}
 .controls{text-align:center;margin-top:27px}
