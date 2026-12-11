@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="生日蛋糕与四奖项幸运转盘。">
+  <title>生日快乐 · 幸运转盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="生日幸运转盘首页"><span class="brand-mark">✦</span><span>生日快乐</span></a>
+      <span class="top-note">A LITTLE BIRTHDAY SURPRISE</span>
+    </header>
+
+    <section class="birthday-card" id="birthday">
+      <div class="eyebrow">HAPPY BIRTHDAY</div>
+      <div class="cake" aria-label="生日蛋糕">
+        <div class="candles"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="flames"><b></b><b></b><b></b><b></b><b></b></div>
+        <div class="cake-top"></div>
+        <div class="cake-body"><span>HAPPY<br>BIRTHDAY</span></div>
+        <div class="cake-plate"></div>
+      </div>
+      <h1>祝DDP生日快乐！</h1>
+      <p>愿你每天开心、健康顺利。新的一岁心想事成，所有愿望都能实现！</p>
+      <button class="primary-btn" id="enterBtn" type="button">进入幸运转盘 <span>→</span></button>
+    </section>
+
+    <section class="wheel-section hidden" id="game">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">YOUR BIRTHDAY DRAW</div>
+          <h1>幸运大转盘</h1>
+          <p>点击开始转动，再次点击停止，揭晓你的幸运奖项。</p>
+        </div>
+        <span class="round-tag">4 个奖项</span>
+      </div>
+
+      <div class="wheel-panel">
+        <div class="pointer" aria-hidden="true"></div>
+        <div class="wheel-wrap">
+          <div class="wheel" id="wheel" role="img" aria-label="四格幸运转盘">
+            <div class="wheel-label label-one">一等奖</div>
+            <div class="wheel-label label-two">二等奖</div>
+            <div class="wheel-label label-three">三等奖</div>
+            <div class="wheel-label label-four">终极大奖</div>
+            <div class="wheel-center">LUCKY</div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="primary-btn spin-btn" id="spinBtn" type="button">开始抽奖</button>
+          <p class="hint" id="hint">点击开始转动，再次点击停止。</p>
+        </div>
+      </div>
+
+      <section class="result hidden" id="result" aria-live="polite">
+        <div class="result-kicker">THE RESULT</div>
+        <h2 id="resultTitle">恭喜你！</h2>
+        <p id="resultDescription"></p>
+        <div class="grand-reveal hidden" id="grandReveal">
+          <div class="grand-number" id="grandNumber">100</div>
+          <div class="grand-caption" id="grandCaption">3 秒后揭晓</div>
+        </div>
+        <button class="secondary-btn" id="againBtn" type="button">再抽一次</button>
+      </section>
+
+      <footer class="game-footer">
+        <span>GOOD LUCK &amp; ENJOY YOUR DAY</span>
+        <span>签署人：DMT</span>
+      </footer>
+    </section>
+    <footer class="site-footer">Made with birthday wishes · DMT</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
